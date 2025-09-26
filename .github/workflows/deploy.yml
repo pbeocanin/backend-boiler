@@ -1,33 +1,25 @@
-name: Deploy
-on:
-  push:
-    branches:
-      - main
-  workflow_dispatch:
+#name: Deploy
+#on:
+#  push:
+#    branches:
+#      - main
+#  workflow_dispatch:
+#
+#jobs:
+#  deploy:
+#    runs-on: ubuntu-latest
+#
+#    steps:
+#      - name: Dkr compose up
+#        uses: appleboy/ssh-action@v1.2.2
+#        with:
+#          host: ${{ secrets.SSH_HOST }}
+#          username: ${{ secrets.SSH_USER }}
+#          key: ${{ secrets.SSH_KEY }}
+#          #port: ${{ secrets.PORT }}
+#          script: |
+#            cd backend-boiler
+#            git pull origin main
+#            docker compose up -d --build
+#            docker system prune -f
 
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Dkr compose up
-        uses: appleboy/ssh-action@v1.2.2
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          #port: ${{ secrets.PORT }}
-          script: |
-            cd backend-boiler
-            git pull origin main
-            docker compose up -d --build
-            docker system prune -f
-      - name: Backfill publicIds
-        uses: appleboy/ssh-action@v1.2.2
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          script: |
-            cd backend-boiler
-            docker compose exec backend node src/scripts/backfillPublicIds.js

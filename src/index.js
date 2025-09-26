@@ -13,7 +13,6 @@ app.get("/", (req, res) => {
     res.send("");
 });
 app.use("/auth", authRoutes);
-
 app.use("/users", userRoutes);
 
 

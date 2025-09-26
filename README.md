@@ -21,3 +21,13 @@ MAILGUN_FROM=
 APP_BASE_URL=
 ```
 
+## deploy secrets
+
+```
+SSH_HOST
+SSH_PORT
+SSH_USER
+SSH_KEY
+```
+
+### deploys to anywhere with docker installed
