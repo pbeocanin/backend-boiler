@@ -8,4 +8,3 @@ node_modules
 !.elasticbeanstalk/*.global.yml
 deploy.sh
 .ebextensions/nginx.config
-docker-compose.yml

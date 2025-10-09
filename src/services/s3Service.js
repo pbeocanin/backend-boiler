@@ -8,14 +8,27 @@ import { v4 as uuidv4 } from "uuid";
 
 dotenv.config();
 
-// ✅ Initialize S3 Client
+
 export const s3 = new S3Client({
-    region: process.env.AWS_REGION,
-    credentials: {
-        accessKeyId: process.env.AWS_ACCESS_KEY_ID,
-        secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
-    },
+    region: process.env.AWS_REGION || process.env.AWS_DEFAULT_REGION || "eu-central-1", // pick yours
+    ...(process.env.S3_ENDPOINT
+        ? { // optional: local MinIO or custom endpoint
+            endpoint: process.env.S3_ENDPOINT,
+            forcePathStyle: true
+        }
+        : {}),
+    ...(process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY
+        ? {
+            credentials: {
+                accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+                secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY
+            }
+        }
+        : {})
 });
+
+export default s3;
+
 
 // ✅ Configure Multer Storage for S3 Uploads
 export const upload = multer({
