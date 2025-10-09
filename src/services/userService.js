@@ -1,13 +1,9 @@
-const prisma = require("../prismaClient");
+import prisma from "../prismaClient.js";
 
-
-
-const APP_URL = process.env.APP_URL || 'http://localhost:3000';
+const APP_URL = process.env.APP_URL || "http://localhost:3000";
 const TTL_MIN = Number(30);
 
-
-
-const getUserById = async (requestedUserId, requesterId, requesterRole) => {
+export const getUserById = async (requestedUserId, requesterId, requesterRole) => {
     if (requesterId === requestedUserId) {
         const [user, pendingChange] = await Promise.all([
             prisma.user.findUnique({
@@ -25,11 +21,4 @@ const getUserById = async (requestedUserId, requesterId, requesterRole) => {
         return user
     }
     return null;
-};
-
-
-
-
-module.exports = {
-    getUserById,
 };

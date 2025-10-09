@@ -1,17 +1,15 @@
-const { S3Client, PutObjectCommand, GetObjectCommand } = require("@aws-sdk/client-s3");
-const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
-const multer = require("multer");
-const multerS3 = require("multer-s3");
-const path = require("path");
-const dotenv = require("dotenv");
-const { v4: uuidv4 } = require('uuid');
-
-
+import { S3Client, PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import multer from "multer";
+import multerS3 from "multer-s3";
+import path from "node:path";
+import dotenv from "dotenv";
+import { v4 as uuidv4 } from "uuid";
 
 dotenv.config();
 
 // ✅ Initialize S3 Client
-const s3 = new S3Client({
+export const s3 = new S3Client({
     region: process.env.AWS_REGION,
     credentials: {
         accessKeyId: process.env.AWS_ACCESS_KEY_ID,
@@ -20,7 +18,7 @@ const s3 = new S3Client({
 });
 
 // ✅ Configure Multer Storage for S3 Uploads
-const upload = multer({
+export const upload = multer({
     storage: multerS3({
         s3,
         bucket: process.env.S3_BUCKET_NAME,
@@ -38,7 +36,7 @@ const upload = multer({
 
 
 // ✅ Function to Get a Signed URL (For Viewing Private Files)
-const getSignedUrlForFile = async (fileKey) => {
+export const getSignedUrlForFile = async (fileKey) => {
     try {
         const command = new GetObjectCommand({
             Bucket: process.env.S3_BUCKET_NAME,
@@ -53,7 +51,7 @@ const getSignedUrlForFile = async (fileKey) => {
 };
 
 // ✅ Function to Upload File Manually (Without Multer)
-const uploadFile = async (fileBuffer, fileName, mimeType) => {
+export const uploadFile = async (fileBuffer, fileName, mimeType) => {
     try {
         const command = new PutObjectCommand({
             Bucket: process.env.S3_BUCKET_NAME,
@@ -71,7 +69,7 @@ const uploadFile = async (fileBuffer, fileName, mimeType) => {
     }
 };
 
-const uploadRevision = multer({
+export const uploadRevision = multer({
     storage: multerS3({
         s3,
         bucket: process.env.S3_BUCKET_NAME,
@@ -86,5 +84,3 @@ const uploadRevision = multer({
         contentType: multerS3.AUTO_CONTENT_TYPE,
     }),
 });
-
-module.exports = { upload, getSignedUrlForFile, uploadFile, uploadRevision };

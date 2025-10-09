@@ -1,5 +1,5 @@
-const formData = require('form-data');
-const Mailgun = require('mailgun.js');
+import formData from "form-data";
+import Mailgun from "mailgun.js";
 
 const mg = new Mailgun(formData).client({
     username: 'api',
@@ -10,7 +10,7 @@ const mg = new Mailgun(formData).client({
 const DOMAIN = process.env.MAILGUN_DOMAIN;
 const FROM = process.env.MAILGUN_FROM || 'no-reply@' + DOMAIN;
 
-async function sendMail({ to, subject, text, html }) {
+export async function sendMail({ to, subject, text, html }) {
     if (!to) throw new Error('sendMail: missing "to"');
     try {
         await mg.messages.create(DOMAIN, {
@@ -25,5 +25,3 @@ async function sendMail({ to, subject, text, html }) {
         console.error('Mailgun error:', err?.message || err);
     }
 }
-
-module.exports = { sendMail };

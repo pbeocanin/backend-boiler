@@ -1,6 +1,6 @@
-const jwt = require("jsonwebtoken");
+import jwt from "jsonwebtoken";
 
-const verifyToken = (req, res, next) => {
+export const verifyToken = (req, res, next) => {
     const token = req.header("Authorization")?.split(" ")[1];
     if (!token) return res.status(401).json({ error: "Unauthorized" });
 
@@ -13,14 +13,14 @@ const verifyToken = (req, res, next) => {
     }
 };
 
-const authorizeRole = (roles) => (req, res, next) => {
+export const authorizeRole = (roles) => (req, res, next) => {
     if (!roles.includes(req.user.role)) {
         return res.status(403).json({ error: "Forbidden" });
     }
     next();
 };
 
-const authenticate = async (req, res, next) => {
+export const authenticate = async (req, res, next) => {
     const token = req.headers.authorization?.split(" ")[1];
     if (!token) return res.status(401).json({ error: "Unauthorized" });
 
@@ -33,7 +33,7 @@ const authenticate = async (req, res, next) => {
     }
 };
 
-const authorize = (roles) => {
+export const authorize = (roles) => {
     return (req, res, next) => {
         if (!roles.includes(req.user.role)) {
             return res.status(403).json({ error: "Forbidden" });
@@ -41,6 +41,3 @@ const authorize = (roles) => {
         next();
     };
 };
-
-
-module.exports = { verifyToken, authorizeRole, authenticate, authorize };

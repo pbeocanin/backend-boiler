@@ -1,7 +1,9 @@
-const express = require("express");
-const bcrypt = require("bcryptjs");
-const jwt = require("jsonwebtoken");
-const prisma = require("../prismaClient");
+import express from "express";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+
+import prisma from "../prismaClient.js";
+
 const router = express.Router();
 
 
@@ -104,4 +106,4 @@ router.post("/logout", async (req, res) => {
 
 
 
-module.exports = router;
+export default router;

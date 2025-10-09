@@ -1,8 +1,5 @@
-const bcrypt = require('bcryptjs');
+import bcrypt from "bcryptjs";
 
-async function hashPassword(plain) {
+export async function hashPassword(plain) {
     return bcrypt.hash(plain, 10);
-
 }
-
-module.exports = { hashPassword };
